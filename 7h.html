@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User-Defined Object in JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    #output {
+      white-space: pre-wrap;
+      background-color: #f7f7f7;
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 500px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>User-Defined Object Example</h2>
+
+  <label>Enter Name:</label><br>
+  <input type="text" id="nameInput" placeholder="John Doe"><br>
+
+  <label>Enter Age:</label><br>
+  <input type="number" id="ageInput" placeholder="25"><br>
+
+  <button onclick="createUser()">Create User Object</button>
+
+  <div id="output"></div>
+
+  <script>
+    
+    function Person(name, age) {
+      this.name = name;
+      this.age = age;
+
+      
+      this.getDetails = function() {
+        return `Name: ${this.name}\nAge: ${this.age}`;
+      };
+
+      
+      this.getName = function() {
+        return this.name;
+      };
+
+     
+      this.setName = function(newName) {
+        this.name = newName;
+      };
+    }
+
+    function createUser() {
+      const name = document.getElementById('nameInput').value;
+      const age = parseInt(document.getElementById('ageInput').value);
+
+      if (!name || isNaN(age)) {
+        alert('Please enter valid name and age.');
+        return;
+      }
+
+      
+      const user = new Person(name, age);
+
+      
+      user.setName(user.getName().toUpperCase());
+
+      
+      let result = `✅ User Object Created\n`;
+      result += `-----------------------\n`;
+      result += user.getDetails() + '\n\n';
+
+     
+      user.email = `${user.name.toLowerCase()}@example.com`;
+
+      
+      user.displayEmail = function() {
+        return `Email: ${this.email}`;
+      };
+
+      result += user.displayEmail();
+
+      document.getElementById('output').innerText = result;
+    }
+  </script>
+</body>
+</html>

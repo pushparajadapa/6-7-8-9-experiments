@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internal and External JavaScript Demo</title>
+
+  <!-- 🔗 Link to external JavaScript -->
+  <script src="script.js"></script>
+
+  <!-- 🧠 Internal JavaScript -->
+  <script>
+    function internalFunction() {
+      alert("✅ This is from the Internal JavaScript!");
+    }
+  </script>
+</head>
+<body>
+  <h2>JavaScript Embedding Demo</h2>
+
+  <button onclick="internalFunction()">Run Internal JavaScript</button>
+  <button onclick="externalFunction()">Run External JavaScript</button>
+</body>
+</html>

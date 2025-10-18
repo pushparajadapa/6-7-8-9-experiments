@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Armstrong Number Checker</title>
+</head>
+<body>
+    <h2>Armstrong Number Checker</h2>
+
+    <label>Enter a number:</label>
+    <input type="number" id="numInput">
+    <button onclick="checkArmstrong()">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkArmstrong() {
+            let num = document.getElementById("numInput").value;
+            let originalNum = parseInt(num);
+            let numDigits = num.length;
+            let sum = 0;
+
+            for (let i = 0; i < numDigits; i++) {
+                let digit = parseInt(num[i]);
+                sum += Math.pow(digit, numDigits);
+            }
+
+            if (sum === originalNum) {
+                document.getElementById("result").innerText = originalNum + " is an Armstrong number.";
+            } else {
+                document.getElementById("result").innerText = originalNum + " is NOT an Armstrong number.";
+            }
+        }
+    </script>
+</body>
+</html>

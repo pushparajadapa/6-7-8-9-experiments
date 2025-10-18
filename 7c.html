@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Array Object Properties and Methods Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #fefefe;
+            width: 600px;
+            white-space: pre-wrap;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Array Object Properties and Methods Demo</h2>
+
+    <button onclick="demoArrayMethods()">Run Array Demo</button>
+
+    <div id="output"></div>
+
+    <script>
+        function demoArrayMethods() {
+            let output = '';
+
+           
+            let fruits = ['Apple', 'Banana', 'Cherry'];
+            output += `Initial array: ${fruits.join(', ')}\n`;
+
+            
+            output += `Length: ${fruits.length}\n`;
+
+            
+            fruits.push('Date');
+            output += `After push('Date'): ${fruits.join(', ')}\n`;
+
+            
+            const popped = fruits.pop();
+            output += `After pop(): ${fruits.join(', ')} (removed: ${popped})\n`;
+
+            
+            fruits.unshift('Apricot');
+            output += `After unshift('Apricot'): ${fruits.join(', ')}\n`;
+
+           
+            const shifted = fruits.shift();
+            output += `After shift(): ${fruits.join(', ')} (removed: ${shifted})\n`;
+
+            
+            const sliced = fruits.slice(1, 3);
+            output += `slice(1, 3): ${sliced.join(', ')} (original unchanged)\n`;
+
+           
+            fruits.splice(1, 1, 'Blueberry', 'Cranberry');
+            output += `After splice(1, 1, 'Blueberry', 'Cranberry'): ${fruits.join(', ')}\n`;
+
+            
+            const index = fruits.indexOf('Cherry');
+            output += `Index of 'Cherry': ${index}\n`;
+
+           
+            output += `forEach to list fruits:\n`;
+            fruits.forEach((fruit, i) => {
+                output += `  ${i + 1}. ${fruit}\n`;
+            });
+
+           
+            const joined = fruits.join(' | ');
+            output += `Joined with ' | ': ${joined}\n`;
+
+            document.getElementById('output').innerText = output;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Operations</title>
+</head>
+<body>
+    <h2>Choose an Operation</h2>
+
+    <label>Enter a number:</label>
+    <input type="number" id="numberInput" min="0">
+    <br><br>
+
+    <button onclick="showFactorial()">Factorial</button>
+    <button onclick="showFibonacci()">Fibonacci Series</button>
+    <button onclick="showPrimes()">Prime Numbers</button>
+    <button onclick="checkPalindrome()">Palindrome Check</button>
+
+    <p id="output"></p>
+
+    <script>
+        function getInputValue() {
+            return parseInt(document.getElementById("numberInput").value);
+        }
+
+        function showFactorial() {
+            const num = getInputValue();
+            let fact = 1;
+            for (let i = 2; i <= num; i++) {
+                fact *= i;
+            }
+            document.getElementById("output").innerText = `Factorial of ${num} is: ${fact}`;
+        }
+
+        function showFibonacci() {
+            const num = getInputValue();
+            let fib = [0, 1];
+            let result = [];
+
+            if (num < 1) {
+                result = [0];
+            } else {
+                result = [0, 1];
+                let next = fib[0] + fib[1];
+                while (next <= num) {
+                    result.push(next);
+                    fib[0] = fib[1];
+                    fib[1] = next;
+                    next = fib[0] + fib[1];
+                }
+            }
+
+            document.getElementById("output").innerText = `Fibonacci series up to ${num}: ${result.join(", ")}`;
+        }
+
+        function showPrimes() {
+            const num = getInputValue();
+            let primes = [];
+
+            for (let i = 2; i <= num; i++) {
+                let isPrime = true;
+                for (let j = 2; j <= Math.sqrt(i); j++) {
+                    if (i % j === 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+                if (isPrime) {
+                    primes.push(i);
+                }
+            }
+
+            document.getElementById("output").innerText = `Prime numbers up to ${num}: ${primes.join(", ")}`;
+        }
+
+        function checkPalindrome() {
+            const num = getInputValue();
+            const original = num.toString();
+            const reversed = original.split('').reverse().join('');
+            const isPalindrome = original === reversed;
+
+            document.getElementById("output").innerText = `${num} is ${isPalindrome ? "" : "not "}a palindrome.`;
+        }
+    </script>
+</body>
+</html>

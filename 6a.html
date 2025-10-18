@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Input Methods in JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 200px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Input Methods</h2>
+
+  
+  <input type="text" id="nameInput" placeholder="Enter your name (HTML input)">
+  <button onclick="readFromInput()">Read HTML Input</button><br>
+
+  
+  <button onclick="readFromPrompt()">Read Input Using prompt()</button><br>
+
+ 
+  <button onclick="readFromConfirm()">Confirm Using confirm()</button><br>
+
+ 
+  <div id="output">Output will be shown here.</div>
+
+  <script>
+    function readFromInput() {
+      const name = document.getElementById("nameInput").value;
+      document.getElementById("output").innerText = `Hello, ${name}! (from HTML input)`;
+    }
+
+    function readFromPrompt() {
+      const city = prompt("Enter your city:");
+      if (city !== null && city.trim() !== "") {
+        document.getElementById("output").innerText = `You entered: ${city} (from prompt)`;
+      } else {
+        document.getElementById("output").innerText = `You cancelled or entered nothing.`;
+      }
+    }
+
+    function readFromConfirm() {
+      const response = confirm("Do you like JavaScript?");
+      document.getElementById("output").innerText = 
+        response ? "Great! You like JavaScript!" : "Oh no! You don't like JavaScript?";
+    }
+  </script>
+
+</body>
+</html>

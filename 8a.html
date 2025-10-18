@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compare Three Numbers</title>
+  <script>
+    function compareNumbers() {
+      
+      let num1 = parseInt(prompt("Enter the first integer:"));
+      let num2 = parseInt(prompt("Enter the second integer:"));
+      let num3 = parseInt(prompt("Enter the third integer:"));
+
+      
+      if (num1 === num2 && num2 === num3) {
+        alert("EQUAL NUMBERS");
+      } else {
+       
+        let largest = Math.max(num1, num2, num3);
+        alert(largest + " LARGER NUMBER");
+      }
+    }
+  </script>
+</head>
+<body onload="compareNumbers()">
+  <h1>Check Console or Dialog</h1>
+</body>
+</html>

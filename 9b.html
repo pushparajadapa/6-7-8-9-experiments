@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Number Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        input[type="number"] {
+            width: 100px;
+            padding: 5px;
+            font-size: 1rem;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h2>Number Operations</h2>
+    <label for="numInput">Enter a number: </label>
+    <input type="number" id="numInput" min="0" />
+
+    <div>
+        <button onclick="displayFactorial()">Factorial</button>
+        <button onclick="displayFibonacci()">Fibonacci</button>
+        <button onclick="displayPrimes()">Prime</button>
+        <button onclick="displayPalindrome()">Palindrome</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        function getInput() {
+            const val = document.getElementById('numInput').value;
+            const num = parseInt(val);
+            if (isNaN(num) || num < 0) {
+                alert('Please enter a valid non-negative integer.');
+                return null;
+            }
+            return num;
+        }
+
+        function displayFactorial() {
+            const num = getInput();
+            if (num === null) return;
+
+            let fact = 1;
+            for (let i = 2; i <= num; i++) {
+                fact *= i;
+            }
+
+            document.getElementById('output').innerText = `Factorial of ${num} is ${fact}`;
+        }
+
+        function displayFibonacci() {
+            const num = getInput();
+            if (num === null) return;
+
+            let fib = [0, 1];
+            if (num === 0) fib = [0];
+            else {
+                let next = fib[0] + fib[1];
+                while (next <= num) {
+                    fib.push(next);
+                    next = fib[fib.length - 1] + fib[fib.length - 2];
+                }
+            }
+
+            document.getElementById('output').innerText = `Fibonacci series up to ${num}:\n${fib.join(', ')}`;
+        }
+
+        function displayPrimes() {
+            const num = getInput();
+            if (num === null) return;
+
+            function isPrime(n) {
+                if (n < 2) return false;
+                for (let i = 2; i <= Math.sqrt(n); i++) {
+                    if (n % i === 0) return false;
+                }
+                return true;
+            }
+
+            let primes = [];
+            for (let i = 2; i <= num; i++) {
+                if (isPrime(i)) primes.push(i);
+            }
+
+            document.getElementById('output').innerText = `Prime numbers up to ${num}:\n${primes.join(', ')}`;
+        }
+
+        function displayPalindrome() {
+            const num = getInput();
+            if (num === null) return;
+
+            const strNum = num.toString();
+            const reversed = strNum.split('').reverse().join('');
+            const message = (strNum === reversed) ? `${num} is a palindrome.` : `${num} is not a palindrome.`;
+
+            document.getElementById('output').innerText = message;
+        }
+    </script>
+</body>
+</html>

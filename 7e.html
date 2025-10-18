@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>String Object Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input {
+      width: 400px;
+      padding: 8px;
+    }
+    button {
+      padding: 8px 15px;
+      font-size: 1rem;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background-color: #f7f7f7;
+      width: 600px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h2>JavaScript String Object Demo</h2>
+
+  <label>Enter a string:</label><br />
+  <input type="text" id="inputString" placeholder="Type a sample string here" />
+
+  <br />
+  <button onclick="stringDemo()">Show String Properties and Methods</button>
+
+  <div id="output"></div>
+
+  <script>
+    function stringDemo() {
+      const str = document.getElementById("inputString").value;
+      if (str === '') {
+        alert('Please enter a string first.');
+        return;
+      }
+
+      let output = `Original string: "${str}"\n\n`;
+
+      output += `Length: ${str.length}\n\n`;
+
+     
+      output += `Uppercase: ${str.toUpperCase()}\n`;
+      output += `Lowercase: ${str.toLowerCase()}\n`;
+      output += `Character at index 2: ${str.charAt(2)}\n`;
+      output += `Index of 'a': ${str.indexOf('a')}\n`;
+      output += `Last index of 'a': ${str.lastIndexOf('a')}\n`;
+      output += `Slice(1, 5): ${str.slice(1, 5)}\n`;
+      output += `Substring(1, 5): ${str.substring(1, 5)}\n`;
+      output += `Replace 'a' with '@': ${str.replace('a', '@')}\n`;
+      output += `Includes 'hello'?: ${str.includes('hello')}\n`;
+      output += `Split by space: ${str.split(' ').join(' | ')}\n`;
+      output += `Trimmed string: "${str.trim()}"\n`;
+
+      document.getElementById("output").innerText = output;
+    }
+  </script>
+</body>
+</html>

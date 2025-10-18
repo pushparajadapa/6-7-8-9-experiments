@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Date Object Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background-color: #f4f4f4;
+      width: 600px;
+      white-space: pre-wrap;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Date Object Demo</h2>
+
+  <button onclick="showDateInfo()">Show Current Date Info</button>
+
+  <div id="output"></div>
+
+  <script>
+    function showDateInfo() {
+      const now = new Date();
+      let output = '';
+
+      
+      output += `Current Date & Time (toString): ${now.toString()}\n`;
+      output += `Date Only (toDateString): ${now.toDateString()}\n`;
+      output += `Time Only (toTimeString): ${now.toTimeString()}\n`;
+      output += `Locale String: ${now.toLocaleString()}\n\n`;
+
+     
+      output += `Year: ${now.getFullYear()}\n`;
+      output += `Month: ${now.getMonth() + 1} (0-based, so +1)\n`;
+      output += `Date (Day of Month): ${now.getDate()}\n`;
+      output += `Day of Week: ${now.getDay()} (0=Sunday, 6=Saturday)\n`;
+      output += `Hours: ${now.getHours()}\n`;
+      output += `Minutes: ${now.getMinutes()}\n`;
+      output += `Seconds: ${now.getSeconds()}\n`;
+      output += `Milliseconds: ${now.getMilliseconds()}\n`;
+      output += `Timestamp (ms since Jan 1, 1970): ${now.getTime()}\n`;
+
+      
+      output += `ISO String: ${now.toISOString()}\n`;
+
+      document.getElementById('output').innerText = output;
+    }
+  </script>
+</body>
+</html>

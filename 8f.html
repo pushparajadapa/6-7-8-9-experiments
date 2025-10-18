@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Denomination Calculator</title>
+</head>
+<body>
+    <h2>Bank Denomination Calculator</h2>
+
+    <label>Enter amount to deposit (in ₹):</label>
+    <input type="number" id="amountInput" min="0">
+    <button onclick="calculateDenominations()">Calculate</button>
+
+    <p id="output"></p>
+
+    <script>
+        function calculateDenominations() {
+            let amount = parseInt(document.getElementById("amountInput").value);
+            if (isNaN(amount) || amount < 0) {
+                document.getElementById("output").innerText = "Please enter a valid non-negative amount.";
+                return;
+            }
+
+            const denominations = [100, 50, 20, 10, 5, 2, 1];
+            let result = "<strong>Denomination breakdown for ₹" + amount + ":</strong><br>";
+
+            for (let i = 0; i < denominations.length; i++) {
+                let note = denominations[i];
+                let count = Math.floor(amount / note);
+                if (count > 0) {
+                    result += count + " × ₹" + note + "<br>";
+                    amount = amount % note;
+                }
+            }
+
+            document.getElementById("output").innerHTML = result;
+        }
+    </script>
+</body>
+</html>
+

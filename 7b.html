@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Window Object Demo</title>
+    <style>
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #eef;
+            width: 500px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Window Object Properties and Methods Demo</h2>
+
+    <button onclick="showWindowSize()">Show Window Size</button>
+    <button onclick="showCurrentURL()">Show Current URL</button>
+    <button onclick="showBrowserInfo()">Show Browser Info</button>
+    <button onclick="openNewWindow()">Open New Window</button>
+    <button onclick="confirmExit()">Confirm Before Exit</button>
+
+    <div id="output"></div>
+
+    <script>
+        function showWindowSize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('output').innerText = `Window Size: ${width} x ${height} pixels`;
+        }
+
+        function showCurrentURL() {
+            const url = window.location.href;
+            document.getElementById('output').innerText = `Current URL: ${url}`;
+        }
+
+        function showBrowserInfo() {
+            const userAgent = window.navigator.userAgent;
+            const platform = window.navigator.platform;
+            document.getElementById('output').innerText =
+                `Browser User Agent: ${userAgent}\nPlatform: ${platform}`;
+        }
+
+        function openNewWindow() {
+           
+            window.open('https://example.com', '_blank', 'width=600,height=400');
+        }
+
+        function confirmExit() {
+            
+            if (window.confirm("Do you really want to leave this page?")) {
+                document.getElementById('output').innerText = "You chose to leave the page.";
+               
+            } else {
+                document.getElementById('output').innerText = "You chose to stay on the page.";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RegExp Object Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    input {
+      width: 300px;
+      padding: 8px;
+    }
+    button {
+      padding: 8px 15px;
+      font-size: 1rem;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background-color: #f4f4f4;
+      width: 600px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h2>JavaScript RegExp Object Demo</h2>
+
+  <label>Enter a sample text:</label><br>
+  <input type="text" id="sampleText" placeholder="Example: Hello123 World42" /><br><br>
+
+  <label>Enter regex pattern (e.g. \\d+):</label><br>
+  <input type="text" id="regexPattern" placeholder="Example: \\d+" /><br><br>
+
+  <button onclick="regexDemo()">Run Regex</button>
+
+  <div id="output"></div>
+
+  <script>
+    function regexDemo() {
+      const text = document.getElementById('sampleText').value;
+      const pattern = document.getElementById('regexPattern').value;
+
+      if (!text || !pattern) {
+        alert("Please enter both text and pattern.");
+        return;
+      }
+
+      try {
+        const regex = new RegExp(pattern, 'gi'); 
+        let output = `Input Text: "${text}"\nRegex Pattern: ${regex}\n\n`;
+
+       
+        output += `RegExp Source: ${regex.source}\n`;
+        output += `Flags: ${regex.flags}\n`;
+        output += `Global: ${regex.global}\n`;
+        output += `Ignore Case: ${regex.ignoreCase}\n`;
+        output += `Multiline: ${regex.multiline}\n\n`;
+
+        
+        output += `regex.test(text): ${regex.test(text)}\n`;
+
+        
+        const execResult = regex.exec(text);
+        output += `regex.exec(text): ${execResult ? execResult[0] : 'No match'}\n\n`;
+
+        
+        output += `text.match(regex): ${JSON.stringify(text.match(regex))}\n`;
+        output += `text.search(regex): ${text.search(regex)}\n`;
+        output += `text.replace(regex, '*'): ${text.replace(regex, '*')}\n`;
+        output += `text.split(regex): ${JSON.stringify(text.split(regex))}\n`;
+
+        document.getElementById('output').innerText = output;
+
+      } catch (err) {
+        document.getElementById('output').innerText = `Error in pattern: ${err.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
